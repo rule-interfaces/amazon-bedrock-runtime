@@ -1,12 +1,14 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Amazon_BedrockRuntime_Types
     import Benchmark
+    import Byte
     import Coder
     import HTTP
     import HTTP_Router
     import HTTP_Router_Interface
     import IETF_RFC_3339
     import IETF_RFC_9110
+    import JSON
     import Testing
 
     extension Allocations {
@@ -61,6 +63,14 @@
             )
             Self.record("Amazon.BedrockRuntime.AsyncInvokeSummary.customMirror", expected: 8) { Benchmark.consume(summary.customMirror) }
             Self.record("Amazon.BedrockRuntime.GetAsyncInvokeResponse.customMirror", expected: 8) { Benchmark.consume(reply.customMirror) }
+        }
+
+        @Test
+        func `A choice read from its text`() {
+            let content = "{\"chunk\":{}}".utf8.map(Byte.init(bitPattern:))
+            Self.record("Amazon.BedrockRuntime.Alternatives.parse(_:)", expected: 6) {
+                do throws(JSON.Error) { Benchmark.consume(try Amazon.BedrockRuntime.ResponseStream.coder.parse(content.span)) } catch {}
+            }
         }
     }
 #endif

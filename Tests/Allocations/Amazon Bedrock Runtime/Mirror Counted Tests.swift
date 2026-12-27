@@ -10,8 +10,8 @@
         func `Mirrors of a call that hide a prompt`() {
             let invoke = Amazon.BedrockRuntime.API.ModelValue.InvokeModel.Input(modelId: "m", .init(), .init([]))
             let stream = Amazon.BedrockRuntime.API.ModelValue.InvokeModelWithResponseStream.Input(modelId: "m", .init(), .init([]))
-            Self.record("AmazonBedrockRuntimeContracts.API.ModelValue.InvokeModel.Input.customMirror", expected: 4) { Benchmark.consume(invoke.customMirror) }
-            Self.record("AmazonBedrockRuntimeContracts.API.ModelValue.InvokeModelWithResponseStream.Input.customMirror", expected: 4) {
+            Self.record("AmazonBedrockRuntimeContracts.API.ModelValue.InvokeModel.Input.customMirror", expected: 5) { Benchmark.consume(invoke.customMirror) }
+            Self.record("AmazonBedrockRuntimeContracts.API.ModelValue.InvokeModelWithResponseStream.Input.customMirror", expected: 5) {
                 Benchmark.consume(stream.customMirror)
             }
         }

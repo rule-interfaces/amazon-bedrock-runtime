@@ -1,0 +1,23 @@
+{
+  "namespace": "Amazon.BedrockRuntime",
+  "module": "Amazon Bedrock Runtime",
+  "operations": {
+    "GET /async-invoke": "listAsyncInvokes",
+    "GET /async-invoke/{invocation_arn}": "getAsyncInvoke",
+    "POST /async-invoke": "startAsyncInvoke",
+    "POST /guardrail-checks/invoke": "invokeGuardrailChecks",
+    "POST /guardrail/{guardrail_identifier}/version/{guardrail_version}/apply": "applyGuardrail",
+    "POST /model/{model_id}/converse": "converse",
+    "POST /model/{model_id}/converse-stream": "converseStream",
+    "POST /model/{model_id}/count-tokens": "countTokens",
+    "POST /model/{model_id}/invoke": "invokeModel",
+    "POST /model/{model_id}/invoke-with-response-stream": "invokeModelWithResponseStream"
+  },
+  "streams": {
+    "POST /model/{model_id}/converse-stream": {
+      "end": {
+        "event": "metadata"
+      }
+    }
+  }
+}

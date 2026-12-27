@@ -1,0 +1,52 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension Amazon.BedrockRuntime {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct GuardrailConfiguration: Hashable, Sendable, JSON.Coded {
+        @Named("guardrailIdentifier")
+        public var guardrailIdentifier: String?
+        @Named("guardrailVersion")
+        public var guardrailVersion: String?
+        public var trace: Amazon.BedrockRuntime.GuardrailConfiguration.Trace?
+
+        public init(guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, trace: Amazon.BedrockRuntime.GuardrailConfiguration.Trace? = nil) {
+            self.guardrailIdentifier = guardrailIdentifier
+            self.guardrailVersion = guardrailVersion
+            self.trace = trace
+        }
+    }
+}
+
+extension Amazon.BedrockRuntime.GuardrailConfiguration.Trace {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "enabled": .enabled
+            case "disabled": .disabled
+            case "enabled_full": .enabledFull
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .enabled: "enabled"
+        case .disabled: "disabled"
+        case .enabledFull: "enabled_full"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Amazon.BedrockRuntime.GuardrailConfiguration {
+    public enum Trace: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case enabled
+        case disabled
+        case enabledFull
+        case other(String)
+    }
+}

@@ -2,8 +2,8 @@ public import Amazon_BedrockRuntime_Types
 public import Byte
 public import HTTP
 public import HTTP_Router
+public import HTTP_Router_Interface
 public import HTTP_Router_Reply
-public import HTTP_Router_Stream
 public import JSON
 
 extension Amazon.BedrockRuntime.Path {

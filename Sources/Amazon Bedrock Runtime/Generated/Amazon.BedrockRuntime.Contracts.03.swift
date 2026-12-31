@@ -267,7 +267,7 @@ extension AmazonBedrockRuntimeContracts.API.ModelValue.Request {
 }
 
 extension AmazonBedrockRuntimeContracts.API.ModelValue.Request {
-    public struct InvokeModelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeModelHeaders: Hashable, HTTP.Header.Record {
         public var xAmznBedrockTrace: AmazonBedrockRuntimeContracts.API.ModelValue.Request.InvokeModelHeaders.Values.XAmznBedrockTrace?
         public var xAmznBedrockGuardrailIdentifier: String?
         public var xAmznBedrockGuardrailVersion: String?
@@ -297,7 +297,7 @@ extension AmazonBedrockRuntimeContracts.API.ModelValue.Request {
 }
 
 extension AmazonBedrockRuntimeContracts.API.ModelValue.Request {
-    public struct InvokeModelWithResponseStreamHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeModelWithResponseStreamHeaders: Hashable, HTTP.Header.Record {
         public var xAmznBedrockAccept: String?
         public var xAmznBedrockTrace: AmazonBedrockRuntimeContracts.API.ModelValue.Request.InvokeModelWithResponseStreamHeaders.Values.XAmznBedrockTrace?
         public var xAmznBedrockGuardrailIdentifier: String?
@@ -334,7 +334,7 @@ extension AmazonBedrockRuntimeContracts.API.ModelValue {
 }
 
 extension AmazonBedrockRuntimeContracts.API.ModelValue.Reply {
-    public struct InvokeModelHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeModelHeaders: Hashable, HTTP.Header.Record {
         public var contentType: String
         public var xAmznBedrockPerformanceConfigLatency: AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelHeaders.Values.XAmznBedrockPerformanceConfigLatency?
         public var xAmznBedrockServiceTier: AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelHeaders.Values.XAmznBedrockServiceTier?
@@ -352,7 +352,7 @@ extension AmazonBedrockRuntimeContracts.API.ModelValue.Reply {
 }
 
 extension AmazonBedrockRuntimeContracts.API.ModelValue.Reply {
-    public struct InvokeModelWithResponseStreamHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct InvokeModelWithResponseStreamHeaders: Hashable, HTTP.Header.Record {
         public var xAmznBedrockContentType: String
         public var xAmznBedrockPerformanceConfigLatency: AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelWithResponseStreamHeaders.Values.XAmznBedrockPerformanceConfigLatency?
         public var xAmznBedrockServiceTier: AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelWithResponseStreamHeaders.Values.XAmznBedrockServiceTier?

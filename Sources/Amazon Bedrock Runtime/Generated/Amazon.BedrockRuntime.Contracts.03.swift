@@ -1,4 +1,5 @@
 public import Amazon_BedrockRuntime_Types
+public import Async_Sequence
 public import Byte
 import Coder_Macros
 public import Form
@@ -26,7 +27,7 @@ extension AmazonBedrockRuntimeContracts.API {
             func converseStream(
                 modelId: String,
                 _ request: AmazonBedrockRuntimeContracts.API.ModelValue.Request.ConverseStream
-            ) async throws(Amazon.BedrockRuntime.Failure) -> HTTP.Stream<Amazon.BedrockRuntime.ConverseStreamOutput, Amazon.BedrockRuntime.Failure>
+            ) async throws(Amazon.BedrockRuntime.Failure) -> Async.Sequence.Witness<Amazon.BedrockRuntime.ConverseStreamOutput, Amazon.BedrockRuntime.Failure>
             func countTokens(
                 modelId: String,
                 _ request: AmazonBedrockRuntimeContracts.API.ModelValue.Request.CountTokens
@@ -43,7 +44,7 @@ extension AmazonBedrockRuntimeContracts.API {
             ) async throws(Amazon.BedrockRuntime.Failure)
                 -> HTTP.Reply.Message<
                     AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelWithResponseStreamHeaders,
-                    HTTP.Stream<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure>
+                    Async.Sequence.Witness<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure>
                 >
         }
     }

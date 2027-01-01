@@ -33,6 +33,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["AmazonEventStream", "Either", "Form", "Interface", "JSON", "Stream"]),
@@ -74,6 +75,7 @@ let package = Package(
             name: "Amazon Bedrock Runtime",
             dependencies: [
                 .target(name: "Amazon BedrockRuntime Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Coder", package: "coder"),

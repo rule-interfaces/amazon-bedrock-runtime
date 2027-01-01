@@ -1,8 +1,8 @@
 public import Amazon_BedrockRuntime_Types
+public import Async_Sequence
 public import Byte
 public import HTTP
 public import HTTP_Router
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 public import JSON
 
@@ -67,7 +67,7 @@ extension Amazon.BedrockRuntime.Path.ModelStep {
         performanceConfig: Amazon.BedrockRuntime.PerformanceConfiguration? = nil,
         serviceTier: Amazon.BedrockRuntime.ServiceTier? = nil,
         outputConfig: Amazon.BedrockRuntime.OutputConfig? = nil
-    ) async throws(Amazon.BedrockRuntime.Failure) -> HTTP.Stream<Amazon.BedrockRuntime.ConverseStreamOutput, Amazon.BedrockRuntime.Failure> {
+    ) async throws(Amazon.BedrockRuntime.Failure) -> Async.Sequence.Witness<Amazon.BedrockRuntime.ConverseStreamOutput, Amazon.BedrockRuntime.Failure> {
         try await self.contract.modelValue.converseStream(
             modelId: self.modelId,
             AmazonBedrockRuntimeContracts.API.ModelValue.Request.ConverseStream(
@@ -99,7 +99,7 @@ extension Amazon.BedrockRuntime.Path.ModelStep {
     public func invokeModelWithResponseStream(
         _ headers: AmazonBedrockRuntimeContracts.API.ModelValue.Request.InvokeModelWithResponseStreamHeaders,
         _ request: HTTP.Body.Media
-    ) async throws(Amazon.BedrockRuntime.Failure) -> HTTP.Stream<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure> {
+    ) async throws(Amazon.BedrockRuntime.Failure) -> Async.Sequence.Witness<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure> {
         try await self.contract.modelValue.invokeModelWithResponseStream(modelId: self.modelId, headers, request).body
     }
 
@@ -114,7 +114,10 @@ extension Amazon.BedrockRuntime.Path.ModelStep {
         _ headers: AmazonBedrockRuntimeContracts.API.ModelValue.Request.InvokeModelWithResponseStreamHeaders,
         _ request: HTTP.Body.Media
     ) async throws(Amazon.BedrockRuntime.Failure)
-        -> HTTP.Reply.Message<AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelWithResponseStreamHeaders, HTTP.Stream<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure>>
+        -> HTTP.Reply.Message<
+            AmazonBedrockRuntimeContracts.API.ModelValue.Reply.InvokeModelWithResponseStreamHeaders,
+            Async.Sequence.Witness<Amazon.BedrockRuntime.ResponseStream, Amazon.BedrockRuntime.Failure>
+        >
     {
         try await self.contract.modelValue.invokeModelWithResponseStream(modelId: self.modelId, headers, request)
     }

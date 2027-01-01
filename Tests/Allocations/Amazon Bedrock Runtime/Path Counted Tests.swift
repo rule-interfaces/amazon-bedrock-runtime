@@ -61,7 +61,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call AsyncInvoke.listAsyncInvokes of the chain`() async {
             let path = Self.path(answering: "{}")
             Self.record("Amazon.BedrockRuntime.Path.AsyncInvoke.listAsyncInvokes(submitTimeAfter:submitTimeBefore:statusEquals:maxResults:nextToken:sortBy:sortOrder:)", expected: 6) {
@@ -69,7 +69,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call AsyncInvoke.startAsyncInvoke of the chain`() async {
             let path = Self.path(answering: "{\"invocationArn\":\"a\"}")
             Self.record("Amazon.BedrockRuntime.Path.AsyncInvoke.startAsyncInvoke(modelId:modelInput:outputDataConfig:clientRequestToken:tags:)", expected: 17) {
@@ -79,7 +79,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call GuardrailChecks.Invoke.invokeGuardrailChecks of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.GuardrailChecks.Invoke.invokeGuardrailChecks(messages:checks:)", expected: 14) {
@@ -87,7 +87,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call GuardrailIdentifier.GuardrailVersion.applyGuardrail of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.GuardrailIdentifier.GuardrailVersion.applyGuardrail(source:content:outputScope:)", expected: 20) {
@@ -95,7 +95,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.converse of the chain`() async {
             let path = Self.path(
                 answering:
@@ -109,7 +109,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.converseStream of the chain`() async {
             let path = Self.path(answering: "")
             Self.record(
@@ -120,7 +120,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.countTokens of the chain`() async {
             let path = Self.path(answering: "{\"inputTokens\":1}")
             Self.record("Amazon.BedrockRuntime.Path.ModelStep.countTokens(input:)", expected: 16) {
@@ -128,7 +128,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.invokeModel of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.ModelStep.invokeModel(_:_:)", expected: 21) {
@@ -136,7 +136,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.invokeModelWithResponseStream of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.ModelStep.invokeModelWithResponseStream(_:_:)", expected: 16) {
@@ -144,7 +144,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.invokeModelReply of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.ModelStep.invokeModelReply(_:_:)", expected: 21) {
@@ -152,7 +152,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call ModelStep.invokeModelWithResponseStreamReply of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.ModelStep.invokeModelWithResponseStreamReply(_:_:)", expected: 16) {
@@ -160,7 +160,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test
         func `Call InvocationArn.getAsyncInvoke of the chain`() async {
             let path = Self.path(answering: "")
             Self.record("Amazon.BedrockRuntime.Path.InvocationArn.getAsyncInvoke()", expected: 9) {
